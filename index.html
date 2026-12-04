@@ -25,4 +25,30 @@ nav .m{font-size:clamp(2.4rem,5vw,3.2rem);line-height:1.1}header{position:static
 <header><nav><a class="m" href="index.html">Versátil</a><a href="index.html" aria-current="page" style="font-weight:600;text-decoration:underline">Inicio</a><a href="nosotros.html">Nosotros</a><a href="tartas.html">Tartas</a><a href="bombones.html">Bombones</a><a href="croquetas.html">Croquetas</a><a href="restaurantes.html">Restaurantes</a><a href="encuentranos.html">Encuéntranos</a></nav></header>
 <main><section class="w g"><div><h1>Dulce <em>&amp;</em><br>salado.</h1><p style="margin-top:20px;max-width:30em">Obrador artesanal en Palma de Mallorca. Elaboramos con los mejores ingredientes para clientes que buscan calidad y sabores auténticos.</p>
 <a class="b" href="https://wa.me/34654253298">Pedir por WhatsApp</a><a class="b o" href="tartas.html">Ver las tartas</a></div><div class="arco"><img src="https://static.wixstatic.com/media/b54616_2a2eeaf6c331446cb20ce16d0837ec71~mv2.jpg/v1/fit/w_900,h_1125,al_c,q_85/f.jpg" alt="Elaboración de Versátil" loading="lazy"></div></section><section class="am"><div class="w g"><div class="caja"><img src="https://static.wixstatic.com/media/b54616_287315e8d4414452bf20e3c7a7b9774c~mv2.jpg/v1/fit/w_800,h_900,al_c,q_85/f.jpg" alt="Tarta personalizada" loading="lazy"></div><div><h2>Tartas con <em>tu idea</em></h2><p>Cumpleaños, infantiles, bodas y eventos. Haznos saber tu idea y la hacemos realidad.</p><a class="b" href="tartas.html">Explorar tartas</a></div></div></section><section class="w g"><div><h2>Croquetas <em>cremosas</em></h2><p>Crujientes por fuera, cremosas por dentro, con rebozado de panko. Sabores tradicionales y gourmet.</p><a class="b" href="croquetas.html">Ver sabores</a></div><div class="caja"><img src="https://static.wixstatic.com/media/b54616_d66e8faa685f4ec39393d6d28714d65e~mv2.jpg/v1/fit/w_800,h_900,al_c,q_85/f.jpg" alt="Croquetas artesanales" loading="lazy"></div></section><section class="osc"><div class="w g"><div class="caja"><img src="https://static.wixstatic.com/media/b54616_779cbaaca0314896941d1faf52e45e35~mv2.jpg/v1/fit/w_800,h_900,al_c,q_85/f.jpg" alt="Bombones artesanales" loading="lazy"></div><div><h2>Bombones <em>hechos a mano</em></h2><p>Chocolate de alta calidad y rellenos irresistibles. Para regalar, acompañar un café o darte un capricho.</p><a class="b" href="bombones.html">Ver bombones</a></div></div></section></main>
-<footer class="w">© 2026 Versátil Gastronómico · Obrador artesanal, Palma de Mallorca</footer></body></html>
+<footer class="w">© 2026 Versátil Gastronómico · Obrador artesanal, Palma de Mallorca<button type="button" id="cfg">Cookies</button></footer><style>
+.fl{position:fixed;right:16px;z-index:20;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;font:700 15px system-ui;box-shadow:0 4px 14px #0004}
+#up{bottom:84px;background:#2b1a14;color:#fff;font-size:24px;display:none}#wab{bottom:16px;background:#25d366;color:#08331a}
+#wf{position:fixed;right:16px;bottom:156px;z-index:30;width:min(340px,calc(100% - 32px));max-height:calc(100vh - 180px);overflow:auto;background:#fff;color:#2b1a14;border-radius:16px;padding:18px;box-shadow:0 10px 34px #0005}
+#wf label{display:block;margin-top:10px;font-size:.9rem}#wf input,#wf textarea{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit}
+#ck{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#2b1a14;color:#f6efe3;padding:16px;text-align:center;font-size:.9rem}
+#ck button,#wf button{margin:8px 4px 0;padding:10px 22px;border-radius:99px;border:0;background:#f2c14e;color:#2b1a14;font-weight:600;cursor:pointer}
+[hidden]{display:none!important}footer button{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:inherit;margin-left:12px}footer{padding-bottom:100px!important}
+</style>
+<button class="fl" id="up" aria-label="Subir arriba">↑</button>
+<button class="fl" id="wab" aria-label="Contactar por WhatsApp" aria-expanded="false">WA</button>
+<form id="wf" hidden><strong>Escríbenos por WhatsApp</strong>
+<label>Nombre<input name="n" required></label><label>Mensaje<textarea name="m" rows="4" required></textarea></label>
+<button>Enviar por WhatsApp</button></form>
+<div id="ck" role="dialog" aria-label="Cookies" hidden>Usamos cookies de terceros (Google Maps) para mostrar el mapa. Puedes aceptarlas o rechazarlas.<br><button type="button" data-c="si">Aceptar</button><button type="button" data-c="no">Rechazar</button></div>
+<script>
+(()=>{const $=i=>document.getElementById(i),up=$('up'),f=$('wf'),w=$('wab'),ck=$('ck');
+addEventListener('scroll',()=>up.style.display=scrollY>300?'block':'none');
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+w.onclick=()=>{f.hidden=!f.hidden;w.setAttribute('aria-expanded',!f.hidden)};
+f.onsubmit=e=>{e.preventDefault();open('https://wa.me/34654253298?text='+encodeURIComponent('Hola, soy '+f.n.value+'. '+f.m.value),'_blank','noopener')};
+const mapa=ok=>document.querySelectorAll('iframe[data-src]').forEach(i=>{if(ok)i.src=i.dataset.src;else i.removeAttribute('src');i.hidden=!ok;let a=$('aviso');if(a)a.hidden=ok});
+let c=null;try{c=localStorage.getItem('cookies')}catch(e){}
+mapa(c==='si');ck.hidden=!!c;
+ck.querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('cookies',b.dataset.c)}catch(e){}ck.hidden=true;mapa(b.dataset.c==='si')});
+$('cfg').onclick=()=>ck.hidden=false;})();
+</script></body></html>

@@ -24,4 +24,30 @@ nav .m{font-size:clamp(2.4rem,5vw,3.2rem);line-height:1.1}header{position:static
 <div class="nota">Propuesta de diseño · no es la web oficial de Versátil</div>
 <header><nav><a class="m" href="index.html">Versátil</a><a href="index.html">Inicio</a><a href="nosotros.html" aria-current="page" style="font-weight:600;text-decoration:underline">Nosotros</a><a href="tartas.html">Tartas</a><a href="bombones.html">Bombones</a><a href="croquetas.html">Croquetas</a><a href="restaurantes.html">Restaurantes</a><a href="encuentranos.html">Encuéntranos</a></nav></header>
 <main><section class="w g" id="nosotros"><div class="arco"><img src="https://static.wixstatic.com/media/b54616_c6b13f3b44344f219f0c8eb1648929af~mv2.jpg/v1/fit/w_900,h_1125,al_c,q_85/f.jpg" alt="Lucía y Agustín" loading="lazy"></div><div><h1 style="font-size:clamp(2.6rem,7vw,5rem);margin-bottom:20px">Lucía, pastelera.<br><em>Agustín, cocinero.</em></h1><p>Tras muchos años en la hostelería y una trayectoria en reconocidos restaurantes Michelin y pastelerías, decidimos combinar nuestros conocimientos para dar lugar a Versátil.</p><p style="margin-top:14px">Trabajamos con ingredientes de calidad, cuidando cada detalle para buscar la excelencia en cada bocado.</p></div></section></main>
-<footer class="w">© 2026 Versátil Gastronómico · Obrador artesanal, Palma de Mallorca</footer></body></html>
+<footer class="w">© 2026 Versátil Gastronómico · Obrador artesanal, Palma de Mallorca<button type="button" id="cfg">Cookies</button></footer><style>
+.fl{position:fixed;right:16px;z-index:20;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;font:700 15px system-ui;box-shadow:0 4px 14px #0004}
+#up{bottom:84px;background:#2b1a14;color:#fff;font-size:24px;display:none}#wab{bottom:16px;background:#25d366;color:#08331a}
+#wf{position:fixed;right:16px;bottom:156px;z-index:30;width:min(340px,calc(100% - 32px));max-height:calc(100vh - 180px);overflow:auto;background:#fff;color:#2b1a14;border-radius:16px;padding:18px;box-shadow:0 10px 34px #0005}
+#wf label{display:block;margin-top:10px;font-size:.9rem}#wf input,#wf textarea{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit}
+#ck{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#2b1a14;color:#f6efe3;padding:16px;text-align:center;font-size:.9rem}
+#ck button,#wf button{margin:8px 4px 0;padding:10px 22px;border-radius:99px;border:0;background:#f2c14e;color:#2b1a14;font-weight:600;cursor:pointer}
+[hidden]{display:none!important}footer button{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:inherit;margin-left:12px}footer{padding-bottom:100px!important}
+</style>
+<button class="fl" id="up" aria-label="Subir arriba">↑</button>
+<button class="fl" id="wab" aria-label="Contactar por WhatsApp" aria-expanded="false">WA</button>
+<form id="wf" hidden><strong>Escríbenos por WhatsApp</strong>
+<label>Nombre<input name="n" required></label><label>Mensaje<textarea name="m" rows="4" required></textarea></label>
+<button>Enviar por WhatsApp</button></form>
+<div id="ck" role="dialog" aria-label="Cookies" hidden>Usamos cookies de terceros (Google Maps) para mostrar el mapa. Puedes aceptarlas o rechazarlas.<br><button type="button" data-c="si">Aceptar</button><button type="button" data-c="no">Rechazar</button></div>
+<script>
+(()=>{const $=i=>document.getElementById(i),up=$('up'),f=$('wf'),w=$('wab'),ck=$('ck');
+addEventListener('scroll',()=>up.style.display=scrollY>300?'block':'none');
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+w.onclick=()=>{f.hidden=!f.hidden;w.setAttribute('aria-expanded',!f.hidden)};
+f.onsubmit=e=>{e.preventDefault();open('https://wa.me/34654253298?text='+encodeURIComponent('Hola, soy '+f.n.value+'. '+f.m.value),'_blank','noopener')};
+const mapa=ok=>document.querySelectorAll('iframe[data-src]').forEach(i=>{if(ok)i.src=i.dataset.src;else i.removeAttribute('src');i.hidden=!ok;let a=$('aviso');if(a)a.hidden=ok});
+let c=null;try{c=localStorage.getItem('cookies')}catch(e){}
+mapa(c==='si');ck.hidden=!!c;
+ck.querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('cookies',b.dataset.c)}catch(e){}ck.hidden=true;mapa(b.dataset.c==='si')});
+$('cfg').onclick=()=>ck.hidden=false;})();
+</script></body></html>
